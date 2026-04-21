@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>พรรคไก่ทอด</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --main: #FF3300;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #6b6b6b;
+    --border: #e6e6e6;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Kanit", sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+}
+
+/* HEADER */
+header {
+    background: var(--main);
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    color: white;
+}
+
+.logo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.logo-box img {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+/* MAIN */
+.main {
+    padding: 10px;
+    padding-bottom: 80px;
+}
+
+/* PAGE */
+.page { display: none; animation: fade 0.25s ease; }
+.page.active { display: block; }
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+/* BUTTON */
+.read-btn {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: none;
+    background: var(--main);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+}
+
+/* MEMBER GRID */
+.grid.members {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+}
+
+/* MEMBER CARD */
+.node {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.node img {
+    height: 110px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.text {
+    padding: 6px;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.text h4 {
+    margin: 0;
+    font-size: 12px;
+}
+
+.role {
+    font-size: 10px;
+    color: var(--main);
+}
+
+.bio {
+    font-size: 9px;
+    color: var(--sub);
+}
+
+/* NAV */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.navbar button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: none;
+    color: var(--sub);
+    cursor: pointer;
+}
+
+.navbar button.active {
+    color: var(--main);
+    font-weight: 600;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.2s;
+    z-index: 100;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    border-radius: 16px;
+    overflow-y: auto;
+    max-height: 85vh;
+    transform: scale(0.9);
+    transition: 0.2s;
+    position: relative;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-content img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+#mText {
+    white-space: pre-line;
+    color: var(--sub);
+    line-height: 1.6;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    cursor: pointer;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-box">
+        <img src="logopaak.png">
+        <span>พรรคไก่ทอด</span>
+    </div>
+</header>
+
+<div class="main">
+<div id="news" class="page active">
+
+    <div class="card">
+        <img src="kaimis2.png"> <div class="card-content">
+            <h2 style="color:var(--main); margin:0;">พรรคไก่ทอดจัดทำ ภารกิจ KAIMIS2</h2>
+            <p style="color:var(--sub); font-size: 14px;">​[รายงานพิเศษ] จับตาภารกิจ KAIMIS2: ความเคลื่อนไหวลับจาก TSOCP กับแผนการส่งไก่ทอดสู่ห้วงอวกาศ</p>
+            <button class="read-btn"
+            onclick="openNews(
+                '​[รายงานพิเศษ] จับตาภารกิจ KAIMIS2: ความเคลื่อนไหวลับจาก TSOCP กับแผนการส่งไก่ทอดสู่ห้วงอวกาศ', 
+                'กลายเป็นประเด็นที่คนในวงการเทคโนโลยีและอวกาศกำลังจับตามองอย่างใกล้ชิดครับ สำหรับความคืบหน้าของภารกิจ KAIMIS2 ภายใต้การดูแลของสังกัด TSOCP หรือ Thai Space Organized Chicken Party ที่มีเป้าหมายสุดล้ำในการส่งอาหารยอดฮิตอย่างไก่ทอดทะยานสู่ขอบฟ้า \n \n ล่าสุดมีรายงานกระแสข่าววงในระบุว่า ทางทีมวิศวกรของ TSOCP เริ่มดำเนินการออกแบบตัวยาน (Spacecraft Design) และเข้าสู่กระบวนการทดสอบระบบเบื้องต้นแล้ว โดยตัวยานรุ่นใหม่นี้คาดว่าจะมีการใช้วัสดุคอมโพสิตพิเศษเพื่อรักษาอุณหภูมิและความกรอบของตัวอย่างไก่ทอดให้คงที่ท่ามกลางสภาพแวดล้อมที่โหดร้าย​ \n \n อย่างไรก็ตาม แหล่งข่าวระบุว่าการทดสอบดังกล่าวยังอยู่ในสภาวะปิดตาย ซึ่งในขณะนี้ยังไม่ปรากฏผลแน่ชัดว่าระบบพยุงชีพของไก่ทอด (Chicken Life Support System) และกลไกการกู้คืนยานจะสามารถทำงานได้สมบูรณ์ 100% ตามที่ออกแบบไว้หรือไม่ \n \n ความท้าทายสำคัญของภารกิจ KAIMIS2 คือการเอาชนะแรงสั่นสะเทือนในช่วงทะลุชั้นบรรยากาศ ซึ่งนักวิเคราะห์ให้ความเห็นว่า แม้จะมีข่าวการขยับเขยื้อนของโปรเจกต์ออกมาเป็นระยะ แต่ตราบใดที่ทาง TSOCP ยังไม่มีการแถลงสรุปผลการทดสอบอย่างเป็นทางการ ภารกิจนี้ก็ยังคงความลึกลับและท้าทายขีดความสามารถของทีมงานอยู่ไม่น้อยครับ', 
+                'kaimis2.png'
+            )">
+            อ่านรายละเอียดข่าวเต็ม</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="ads1.jpg">
+        <div class="card-content">
+            <h2 style="color:var(--main); margin:0;">ข่าวเปิดตัวระบบโปรโมทใหม่!!</h2>
+            <p style="color:var(--sub); font-size: 14px;">[ ข่าวลือกลายเป็นข่าวจริง!! ] พรรคเริ่มเดินหน้าโปรโมทเว็บทางการแล้ว...</p>
+            <button class="read-btn"
+            onclick="openNews('ข่าวเปิดตัวระบบโปรโมทใหม่!!', 
+            '📢 ประกาศจากสำนักข่าวกรอบเกรียวทั่วไทย\n\nตอนนี้พรรค “ไก่ทอดเพื่อชาติ” เริ่มเดินหน้าโปรโมทบนหน้าเว็บไซต์อย่างเป็นทางการแล้ว!! ทำเอาวงการอาหารสะเทือน ประชาชนเตรียมล้างท้องรอรับสวัสดิการไก่ทอดทั่วหน้า\n\n🌐 ตรวจสอบรายชื่อร้านที่เข้าร่วมโครงการ\nสามารถเข้าชมหน้าเว็บได้แล้ววันนี้ พร้อมเปิดรับฟังเสียงวิจารณ์ความกรอบจากประชาชน นโยบาย 30 บาทกินทั้งร้าน เริ่มคึกคักเป็นพิเศษ!\n\n🍗 ติดตามความเคลื่อนไหวล่าสุด\nกระทรวงความกรอบ ย้ำชัด: เว็บต้องลื่น ไก่ต้องร้อน หอมเจียวต้องถึงมือประชาชน!\n\n#พรรคไก่ทอดเพื่อชาติ #กรอบทนแดด12ชั่วโมง #หอมเจียวสวัสดิการพื้นฐาน', 
+            'ads1.jpg')">
+            อ่านรายละเอียดข่าวเต็ม</button>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="member" class="page">
+    <div class="card">
+        <div class="card-content">
+            <h3 style="color:var(--main)">สมาชิกพรรค</h3>
+            <div class="grid members">
+                <div class="node"><img src="bay.jpg"><div class="text"><h4>คุณกายทอด เคนตั้กกี้</h4><div class="role">หัวหน้าพรรค</div><div class="bio">สส.เขต 4</div><div class="bio">"พรรคทอดไก่แต่ไม่ทอดทิ้ง"</div></div></div>
+                <div class="node"><img src="new.jpg"><div class="text"><h4>คุณกมลทรรศน์ กิติชาญชัย</h4><div class="role">รองหัวหน้าพรรค และ โฆษกพรรค</div><div class="bio">สส.บัญชีรายชื่อ ลำดับ2</div><div class="bio">...</div></div></div>
+                <div class="node"><img src="papong.jpg"><div class="text"><h4>คุณธีรพัฒน์ อภัยโส</h4><div class="role">เลขาธิการพรรค</div><div class="bio">สส.เขต 2</div><div class="bio">i love KFC</div></div></div>
+                <div class="node"><img src="..."><div class="text"><h4>ตำแหน่งว่าง</h4><div class="role">รองเลขาธิการพรรค</div><div class="bio">...</div><div class="bio">ผมชอบKFC</div></div></div>
+                <div class="node"><img src="tea.jpg"><div class="text"><h4>คุณธีร์จุฑาวุฒิ หิรัญดิษฐ์</h4><div class="role">กรรมการบริหารพรรค</div><div class="bio">สส.บัญชีรายชื่อ ลำดับ6</div><div class="bio">...</div></div></div>
+                <div class="node"><img src="thanong.jpg"><div class="text"><h4>คุณทนงทวย คงควรคอย</h4><div class="role">กรรมการบริหารพรรค</div><div class="bio">สมาชิกทั่วไป</div><div class="bio">"ไก่ทอดคือศูนย์กลางจิตใจ"</div></div></div>
+                <div class="node"><img src="primesan.jpg"><div class="text"><h4>คุณไพร์ม แสงจันทร์</h4><div class="role">สมาชิกพรรค</div><div class="bio">สส.เขต 1</div><div class="bio">"ดำรงไว้ซึ่งอำนาจแห่งไก่ทอด"</div></div></div>
+                <div class="node"><img src="anucha.jpg"><div class="text"><h4>คุณอนุชา สกุลงาม</h4><div class="role">สมาชิกพรรค</div><div class="bio">สส.เขต 3</div><div class="bio">...</div></div></div>
+                <div class="node"><img src="chin.jpg"><div class="text"><h4>คุณชิน ภานุวัฒน์</h4><div class="role">สมาชิกพรรค</div><div class="bio">สส.เขต 5</div><div class="bio">...</div></div></div>
+                <div class="node"><img src="prasri.jpg"><div class="text"><h4>คุณประสี บรรลัย</h4><div class="role">สมาชิกพรรค</div><div class="bio">สส.บัญชีรายชื่อ ลำดับ4</div><div class="bio">เป็นวิศวกรภารกิจ ไก่มิส2</div></div></div>
+                <div class="node"><img src="chanon.jpg"><div class="text"><h4>คุณชานนท์ แซ่ลู่</h4><div class="role">สมาชิกพรรค</div><div class="bio">สมาชิกทั่วไป</div><div class="bio">ชอบKFC</div></div></div>
+                <div class="node"><img src="kitti.jpg"><div class="text"><h4>คุณกฤษติพงษ์ ปรังฤทธิ์</h4><div class="role">สมาชิกพรรค</div><div class="bio">สส.เขต 7</div><div class="bio">ชอบกินไก่ทอดKFC</div></div></div>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+</-policy- >
+<div id="policy" class="page">
+    <div class="card">
+        <div class="card-content">
+            <h3 style="color:var(--main)">นโยบาย</h3>
+            <div style="color:var(--sub)">
+                <p><b># นโยบายพรรค “ไก่ทอดเพื่อชาติ”</b></p>
+                <p>30 บาทกินทั้งร้าน💸<br>ทุกคนสามารถใช้สิทธินี้ได้ทุกร้าน ร้านเข้าร่วมรัฐช่วยอุดหนุนค่าไก่</p>
+                <p>รักษาโรคเก๊าท์ฟรี🤑<br>รักษาได้ทุกโรงพยาบาลทั่วไทย ตรวจกรดยูริก + ยาฟรี</p>
+                <p>🍗 หนังไก่ประชารัฐ<br>ทุกคนต้องได้กินหนังไก่ทอดกรอบ ราคาประชาชน กรอบทนแดดไทย 12 ชั่วโมง</p>
+                <p>🔥 กระทรวงความกรอบ<br>ตั้งกระทรวงใหม่ คุมมาตรฐานความกรอบระดับชาติ (กรอบไม่จริง ไม่ผ่าน)</p>
+                <p>🍗 น่อง-สะโพกเท่าเทียม<br>เลิกคิดแพง! ประชาชนมีสิทธิ์เลือกชิ้นไก่ที่รัก</p>
+                <p>🧅 หอมเจียวไม่อั้น<br>ประกาศหอมเจียวเป็น “สวัสดิการพื้นฐาน” เติมฟรี ห้ามงก</p>
+                <p>🍗 1 ตำบล 1 ไก่ทอด<br>ดันสูตรลับชาวบ้าน สู่เวทีโลก</p>
+                <p>💔 ไก่ทอดเยียวยาใจ<br>อกหัก เครียด เหงา รับไก่ทอดชุดใหญ่ฟรี</p>
+                <p>🏍 Chicken Express Lane<br>เลนพิเศษสำหรับไรเดอร์ ไก่ต้องถึงมือประชาชนตอนยังร้อน!</p>
+                <p>🍯 สันติภาพน้ำจิ้ม<br>รวมทีมหวาน + ทีมแจ่ว สร้างน้ำจิ้มแห่งความสามัคคี</p>
+                <p> © 2026 โดยพรรคไก่ทอด สงวนสิทธิทุกกรณี จัดทำโดย เลขาธิการพรรคไก่ทอด</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<div class="navbar">
+<button class="active" onclick="tab('news', this)">📰 ข่าว</button>
+<button onclick="tab('member', this)">👤 สมาชิก</button>
+<button onclick="tab('policy', this)">📜 นโยบาย</button>
+</div>
+
+<div class="modal" id="modal" onclick="closeNews()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="close-btn" onclick="closeNews()">✕</button>
+        <img id="mImg">
+        <div class="modal-body">
+            <h2 id="mTitle" style="color:var(--main); margin-top:0;"></h2>
+            <div id="mText"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function tab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.navbar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openNews(title, text, img) {
+    const modal = document.getElementById("modal");
+    modal.style.display = "flex";
+
+    setTimeout(() => modal.classList.add("show"), 10);
+
+    document.getElementById("mTitle").innerText = title;
+    document.getElementById("mText").innerText = text;
+    document.getElementById("mImg").src = img;
+}
+
+function closeNews() {
+    const modal = document.getElementById("modal");
+    modal.classList.remove("show");
+    setTimeout(() => modal.style.display = "none", 200);
+}
+</script>
+
+</body>
+</html>
